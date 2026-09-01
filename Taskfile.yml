@@ -1,0 +1,13 @@
+version: "3"
+
+tasks:
+  generate:
+    desc: Generate all distributable theme artifacts
+    cmds:
+      - npm run build
+
+  check:
+    desc: Verify generated artifacts match the canonical tokens
+    cmds:
+      - npm run check
+      - git diff --check

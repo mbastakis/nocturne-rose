@@ -1,0 +1,27 @@
+{
+  "name": "@mbastakis/nocturne-rose",
+  "version": "1.0.0",
+  "description": "Canonical palette and generated artifacts for the Nocturne Rose theme",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "tokens"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/nocturne-rose.d.ts",
+      "default": "./dist/nocturne-rose.js"
+    },
+    "./css": "./dist/nocturne-rose.css",
+    "./tokens": "./dist/nocturne-rose.json",
+    "./tokens.json": "./dist/nocturne-rose.json"
+  },
+  "scripts": {
+    "build": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -19,6 +19,7 @@ mise exec task -- task check
 - `dist/chezmoi/nocturne-rose.yaml`: Chezmoi data preserving the dotfiles theme contract
 - `dist/sisyphus/`: local npm package with Sisyphus semantic CSS
 - `dist/homepage/nocturne-rose.css`: Homepage token snapshot
+- `dist/authentik/nocturne-rose.css`: authentik brand CSS (tokens plus the dark-theme PatternFly color mapping)
 - `dist/vivaldi/settings.json`: Vivaldi import settings
 
 Consumers deliberately commit generated snapshots. Their refresh commands copy these outputs and their checks compare against a sibling checkout when available.

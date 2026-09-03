@@ -123,6 +123,157 @@ const semanticVariables = Object.entries(semantic)
   .map(([key, value]) => `  --nr-${cssName(key)}: ${value};`)
   .join("\n");
 
+// authentik brand CSS. authentik injects brand CSS both as a document-level
+// <style> (escaped with Django's json_script escapes, so "<", ">" and "&" are
+// forbidden) and as an adopted stylesheet inside every web component shadow
+// root. Colors map Nocturne Rose onto authentik's PatternFly 4 variables for
+// the dark theme only; users who explicitly pick the light theme keep stock
+// authentik light styles.
+const authentikNeutrals = {
+  "black-50": source.palette.text,
+  "black-100": terminal.normal.white,
+  "black-200": source.palette.subtext,
+  "black-300": source.palette.muted,
+  "black-400": source.palette.disabled,
+  "black-500": source.palette.overlay_high,
+  "black-600": source.palette.overlay,
+  "black-700": source.palette.surface,
+  "black-800": source.palette.mantle,
+  "black-850": source.palette.mantle,
+  "black-900": source.palette.base,
+  "black-1000": source.palette.black,
+  white: source.palette.text,
+};
+
+const authentikDark = {
+  "color-scheme": "dark",
+
+  "--ak-accent": "var(--nr-rose)",
+  "--ak-dark-foreground": "var(--nr-text)",
+  "--ak-dark-background": "var(--nr-black)",
+  "--ak-dark-background-light": "var(--nr-mantle)",
+  "--ak-dark-background-lighter": "var(--nr-overlay)",
+  "--ak-global--background-color": "var(--nr-base)",
+  "--ak-global--BackgroundColorContrast--100": "var(--nr-text)",
+  "--ak-global--palette--blue-300": "var(--nr-rose)",
+  "--pf-v4-global--palette--blue-300": "var(--nr-rose)",
+  "--ak-c-login__main--BackgroundColor": "var(--nr-surface)",
+  "--ak-c-login__main--Color": "var(--nr-text)",
+  "--ak-c-login__footer--Color": "var(--nr-subtext)",
+
+  ...Object.fromEntries(Object.entries(authentikNeutrals).map(([key, value]) => [`--pf-global--palette--${key}`, value])),
+  "--pf-global--palette--blue-50": "var(--nr-subtext)",
+  "--pf-global--palette--blue-200": "var(--nr-rose-bright)",
+  "--pf-global--palette--blue-300": "var(--nr-rose)",
+  "--pf-global--palette--cyan-100": "var(--nr-aqua)",
+  "--pf-global--palette--cyan-200": "var(--nr-aqua)",
+  "--pf-global--palette--green-50": "var(--nr-green)",
+  "--pf-global--palette--red-50": terminal.bright.red,
+  "--pf-global--palette--red-100": "var(--nr-red)",
+  "--pf-global--palette--red-200": terminal.bright.red,
+
+  "--pf-global--BackgroundColor--100": "var(--nr-surface)",
+  "--pf-global--BackgroundColor--150": "var(--nr-overlay)",
+  "--pf-global--BackgroundColor--200": "var(--nr-base)",
+  "--pf-global--BackgroundColor--300": "var(--nr-overlay)",
+  "--pf-global--BackgroundColor--400": "var(--nr-overlay-high)",
+  "--pf-global--BackgroundColor--light-100": "var(--nr-surface)",
+  "--pf-global--BackgroundColor--light-200": "var(--nr-base)",
+  "--pf-global--BackgroundColor--light-300": "var(--nr-overlay)",
+  "--pf-global--BackgroundColor--light-400": "var(--nr-overlay-high)",
+  "--pf-global--BackgroundColor--dark-100": "var(--nr-surface)",
+  "--pf-global--BackgroundColor--dark-200": "var(--nr-base)",
+  "--pf-global--BackgroundColor--dark-300": "var(--nr-overlay)",
+  "--pf-global--BackgroundColor--dark-400": "var(--nr-overlay-high)",
+  "--pf-global--BackgroundColor--dark-transparent-100": "rgb(var(--nr-black-rgb) / 0.62)",
+  "--pf-global--BackgroundColor--dark-transparent-200": "rgb(var(--nr-black-rgb) / 0.32)",
+
+  "--pf-global--BorderColor--100": "var(--nr-overlay-high)",
+  "--pf-global--BorderColor--200": "var(--nr-disabled)",
+  "--pf-global--BorderColor--300": "var(--nr-overlay)",
+  "--pf-global--BorderColor--400": "var(--nr-muted)",
+  "--pf-global--BorderColor--dark-100": "var(--nr-overlay-high)",
+  "--pf-global--BorderColor--light-100": "var(--nr-overlay-high)",
+
+  "--pf-global--Color--100": "var(--nr-text)",
+  "--pf-global--Color--200": "var(--nr-subtext)",
+  "--pf-global--Color--300": "var(--nr-subtext)",
+  "--pf-global--Color--400": "var(--nr-muted)",
+  "--pf-global--Color--light-100": "var(--nr-text)",
+  "--pf-global--Color--light-200": "var(--nr-subtext)",
+  "--pf-global--Color--light-300": "var(--nr-overlay-high)",
+  "--pf-global--Color--dark-100": "var(--nr-text)",
+  "--pf-global--Color--dark-200": "var(--nr-subtext)",
+  "--pf-global--Color--dark-300": "var(--nr-muted)",
+
+  "--pf-global--primary-color--100": "var(--nr-rose)",
+  "--pf-global--primary-color--200": "var(--nr-rose-bright)",
+  "--pf-global--primary-color--300": "var(--nr-rose)",
+  "--pf-global--primary-color--light-100": "var(--nr-rose)",
+  "--pf-global--primary-color--dark-100": "var(--nr-rose)",
+  "--pf-global--secondary-color--100": "var(--nr-subtext)",
+  "--pf-global--active-color--100": "var(--nr-rose)",
+  "--pf-global--active-color--200": "var(--nr-rose-dim)",
+  "--pf-global--active-color--300": "var(--nr-rose-bright)",
+  "--pf-global--active-color--400": "var(--nr-rose-bright)",
+  "--pf-global--link--Color": "var(--nr-rose)",
+  "--pf-global--link--Color--hover": "var(--nr-rose-bright)",
+  "--pf-global--link--Color--visited": "var(--nr-orchid)",
+  "--pf-global--link--Color--light": "var(--nr-rose)",
+  "--pf-global--link--Color--light--hover": "var(--nr-rose-bright)",
+  "--pf-global--link--Color--dark": "var(--nr-rose)",
+  "--pf-global--link--Color--dark--hover": "var(--nr-rose-bright)",
+
+  "--pf-global--default-color--100": "var(--nr-aqua)",
+  "--pf-global--default-color--200": "var(--nr-aqua)",
+  "--pf-global--default-color--300": "var(--nr-aqua)",
+  "--pf-global--success-color--100": "var(--nr-green)",
+  "--pf-global--success-color--200": "var(--nr-green)",
+  "--pf-global--info-color--100": "var(--nr-blue)",
+  "--pf-global--info-color--200": "var(--nr-blue)",
+  "--pf-global--warning-color--100": "var(--nr-amber)",
+  "--pf-global--warning-color--200": "var(--nr-yellow)",
+  "--pf-global--danger-color--100": "var(--nr-red)",
+  "--pf-global--danger-color--200": terminal.bright.red,
+  "--pf-global--danger-color--300": "var(--nr-red)",
+
+  "--pf-global--disabled-color--100": "var(--nr-muted)",
+  "--pf-global--disabled-color--200": "var(--nr-overlay)",
+  "--pf-global--disabled-color--300": "var(--nr-muted)",
+  "--pf-global--icon--Color--light": "var(--nr-subtext)",
+  "--pf-global--icon--Color--dark": "var(--nr-subtext)",
+};
+
+// PatternFly declares component variables on the component element itself, so
+// an inherited value from the root never wins; these need a matching selector.
+const authentikPrimaryButton = {
+  "--pf-c-button--m-primary--Color": "var(--nr-black)",
+  "--pf-c-button--m-primary--BackgroundColor": "var(--nr-rose)",
+  "--pf-c-button--m-primary--hover--Color": "var(--nr-black)",
+  "--pf-c-button--m-primary--hover--BackgroundColor": "var(--nr-rose-bright)",
+  "--pf-c-button--m-primary--focus--Color": "var(--nr-black)",
+  "--pf-c-button--m-primary--focus--BackgroundColor": "var(--nr-rose-bright)",
+  "--pf-c-button--m-primary--active--Color": "var(--nr-black)",
+  "--pf-c-button--m-primary--active--BackgroundColor": "var(--nr-rose-bright)",
+};
+
+function cssRule(selector, declarations) {
+  const body = Object.entries(declarations).map(([key, value]) => `  ${key}: ${value};`).join("\n");
+  return `${selector} {\n${body}\n}\n`;
+}
+
+const authentikCss = [
+  "/* Code generated from Nocturne Rose. DO NOT EDIT. */",
+  "/* Dark-theme color mapping for authentik (PatternFly 4). Structural overrides belong to the consumer. */",
+  `:root {\n${cssVariables}\n${cssRgbVariables}\n}\n`,
+  cssRule('html[data-theme="dark"]', authentikDark),
+  cssRule('html[data-theme="dark"] .pf-c-button.pf-m-primary,\n:host([theme="dark"]) .pf-c-button.pf-m-primary', authentikPrimaryButton),
+].join("\n");
+
+if (/[<>&]/.test(authentikCss)) {
+  throw new Error("authentik CSS must not contain '<', '>' or '&': authentik escapes brand CSS with JSON escapes that are invalid in CSS");
+}
+
 const generated = new Map([
   ["nocturne-rose.json", `${JSON.stringify(resolved, null, 2)}\n`],
   ["nocturne-rose.css", `/* Code generated from tokens/nocturne-rose.json. DO NOT EDIT. */\n:root {\n${cssVariables}\n${cssRgbVariables}\n${semanticVariables}\n}\n`],
@@ -145,6 +296,7 @@ const generated = new Map([
   ["sisyphus/index.d.ts", `export declare const sisyphus: Readonly<{\n${Object.keys(sisyphus).map((key) => `  ${key}: \`#\${string}\`;`).join("\n")}\n}>;\nexport default sisyphus;\n`],
   ["sisyphus/theme.css", `/* Code generated from Nocturne Rose. DO NOT EDIT. */\n:root {\n  color-scheme: dark;\n  --canvas: ${sisyphus.canvas};\n  --shell: ${sisyphus.shell};\n  --surface-card: ${sisyphus.surfaceCard};\n  --surface-raised: ${sisyphus.surfaceRaised};\n  --surface-active: ${sisyphus.surfaceActive};\n  --border-subtle: ${sisyphus.borderSubtle};\n  --border-strong: ${sisyphus.borderStrong};\n  --text-primary: ${sisyphus.textPrimary};\n  --text-secondary: ${sisyphus.textSecondary};\n  --text-muted: ${sisyphus.textMuted};\n  --text-disabled: ${sisyphus.textDisabled};\n  --accent: ${sisyphus.accent};\n  --accent-strong: ${sisyphus.accentStrong};\n  --accent-subtle: ${sisyphus.accentSubtle};\n  --accent-tint: color-mix(in srgb, ${sisyphus.accent} 12%, ${sisyphus.surfaceCard});\n  --on-accent: ${sisyphus.onAccent};\n  --focus-ring: ${sisyphus.accent};\n  --status-info: ${sisyphus.statusInfo};\n  --status-success: ${sisyphus.statusSuccess};\n  --status-warning: ${sisyphus.statusWarning};\n  --status-danger: ${sisyphus.statusDanger};\n  --status-info-tint: color-mix(in srgb, ${sisyphus.statusInfo} 12%, ${sisyphus.surfaceCard});\n  --status-success-tint: color-mix(in srgb, ${sisyphus.statusSuccess} 12%, ${sisyphus.surfaceCard});\n  --status-warning-tint: color-mix(in srgb, ${sisyphus.statusWarning} 12%, ${sisyphus.surfaceCard});\n  --status-danger-tint: color-mix(in srgb, ${sisyphus.statusDanger} 12%, ${sisyphus.surfaceCard});\n  --due-overdue: var(--status-danger);\n  --due-today: var(--status-warning);\n  --due-upcoming: var(--text-secondary);\n  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);\n  --motion-fast: 120ms;\n  --motion-base: 200ms;\n  --motion-overlay: 250ms;\n  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);\n  --ease-spring: cubic-bezier(0.15, 1, 0.3, 1);\n  --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;\n  --font-mono: ui-monospace, "SF Mono", monospace;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --motion-fast: 0ms;\n    --motion-base: 0ms;\n    --motion-overlay: 0ms;\n  }\n}\n`],
   ["homepage/nocturne-rose.css", `/* Code generated from Nocturne Rose. DO NOT EDIT. */\n:root {\n${cssVariables}\n${cssRgbVariables}\n  --nr-watchtower-glow: rgb(var(--nr-blue-rgb) / 0.32);\n  --nr-watchtower-edge: rgb(var(--nr-rose-rgb) / 0.28);\n}\n`],
+  ["authentik/nocturne-rose.css", authentikCss],
   ["vivaldi/settings.json", `${JSON.stringify({
     accentFromPage: false,
     accentOnWindow: false,

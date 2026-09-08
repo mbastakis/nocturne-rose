@@ -1,0 +1,45 @@
+[meta]
+version = 1
+name = {{ name | json }}
+description = "Nocturne Rose dark theme."
+variant = {{ variant | json }}
+inherits = "vicinae-dark"
+
+[colors.core]
+background = {{ semantic.background | json }}
+foreground = {{ semantic.foreground | json }}
+secondary_background = {{ palette.mantle | json }}
+border = {{ palette.overlay_high | json }}
+accent = {{ palette.rose | json }}
+accent_foreground = {{ palette.black | json }}
+
+[colors.accents]
+blue = {{ palette.blue | json }}
+green = {{ palette.green | json }}
+magenta = {{ palette.rose | json }}
+orange = {{ palette.amber | json }}
+purple = {{ palette.orchid | json }}
+red = {{ palette.red | json }}
+yellow = {{ palette.yellow | json }}
+cyan = {{ palette.aqua | json }}
+
+[colors.text]
+muted = {{ palette.muted | json }}
+danger = {{ palette.red | json }}
+success = {{ palette.green | json }}
+placeholder = {{ palette.disabled | json }}
+selection = { background = {{ semantic.selection_background | json }}, foreground = {{ semantic.selection_foreground | json }} }
+
+[colors.input]
+border = {{ palette.overlay_high | json }}
+border_focus = {{ palette.rose | json }}
+border_error = {{ palette.red | json }}
+
+[colors.list.item.selection]
+background = {{ palette.surface | json }}
+secondary_background = {{ palette.mantle | json }}
+
+[colors.grid.item]
+background = {{ palette.surface | json }}
+hover = { outline = {{ palette.rose | json }} }
+selection = { outline = {{ palette.orchid | json }} }

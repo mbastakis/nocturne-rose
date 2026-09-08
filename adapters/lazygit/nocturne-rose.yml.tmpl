@@ -1,0 +1,22 @@
+  theme:
+    activeBorderColor:
+      - {{ palette.rose | json }}
+      - bold
+    inactiveBorderColor:
+      - {{ palette.subtext | json }}
+    optionsTextColor:
+      - {{ palette.orchid | json }}
+    selectedLineBgColor:
+      - {{ palette.overlay | json }}
+    cherryPickedCommitBgColor:
+      - {{ palette.overlay_high | json }}
+    cherryPickedCommitFgColor:
+      - {{ palette.rose | json }}
+    unstagedChangesColor:
+      - {{ palette.red | json }}
+    defaultFgColor:
+      - {{ palette.text | json }}
+    searchingActiveBorderColor:
+      - {{ palette.yellow | json }}
+  authorColors:
+    "*": {{ palette.orchid | json }}

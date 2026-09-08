@@ -1,7 +1,7 @@
 {
   "name": "@mbastakis/nocturne-rose",
   "version": "1.0.0",
-  "description": "Canonical palette and generated artifacts for the Nocturne Rose theme",
+  "description": "Nocturne Rose palette and ready-to-use application theme files",
   "type": "module",
   "license": "MIT",
   "files": [

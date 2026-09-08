@@ -7,7 +7,7 @@ tasks:
       - npm run build
 
   check:
-    desc: Verify generated artifacts match the canonical tokens
+    desc: Verify native theme files match this repository's tokens and adapters
     cmds:
       - npm run check
       - git diff --check

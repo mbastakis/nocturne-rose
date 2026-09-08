@@ -1,0 +1,87 @@
+# {{ name }} palette using catalog-owned xterm-256 indices.
+# Use 256-color values by default so NeoMutt works reliably under `tmux-256color`.
+
+set color_directcolor=no
+
+color normal              {{ xterm256.text }} {{ xterm256.base }}
+color error         bold  {{ xterm256.red }} {{ xterm256.base }}
+color warning            {{ xterm256.yellow }} {{ xterm256.base }}
+color message            {{ xterm256.green }} {{ xterm256.base }}
+color prompt        bold  {{ xterm256.rose }} {{ xterm256.base }}
+color options            {{ xterm256.blue }} {{ xterm256.base }}
+color status             {{ xterm256.text }} {{ xterm256.overlay }}
+color indicator    bold   {{ xterm256.base }} {{ xterm256.rose }}
+color progress           {{ xterm256.base }} {{ xterm256.rose }}
+color markers            {{ xterm256.disabled }}  {{ xterm256.base }}
+color tree               {{ xterm256.disabled }}  {{ xterm256.base }}
+color tilde              {{ xterm256.disabled }}  {{ xterm256.base }}
+color search             {{ xterm256.base }} {{ xterm256.rose }}
+color attachment         {{ xterm256.rose }} {{ xterm256.base }}
+color signature          {{ xterm256.muted }} {{ xterm256.base }}
+color compose_header bold {{ xterm256.blue }} {{ xterm256.base }}
+color bold               {{ xterm256.rose }} {{ xterm256.base }}
+color underline          {{ xterm256.blue }} {{ xterm256.base }}
+
+color sidebar_background {{ xterm256.text }} {{ xterm256.mantle }}
+color sidebar_divider    {{ xterm256.overlay_high }} {{ xterm256.mantle }}
+color sidebar_ordinary   {{ xterm256.muted }} {{ xterm256.mantle }}
+color sidebar_unread     {{ xterm256.blue }} {{ xterm256.mantle }}
+color sidebar_new   bold {{ xterm256.green }} {{ xterm256.mantle }}
+color sidebar_flagged    {{ xterm256.yellow }} {{ xterm256.mantle }}
+color sidebar_spool_file {{ xterm256.rose }} {{ xterm256.mantle }}
+color sidebar_highlight  {{ xterm256.base }} {{ xterm256.rose }}
+color sidebar_indicator  {{ xterm256.base }} {{ xterm256.orchid }}
+
+color index              {{ xterm256.text }} {{ xterm256.base }}
+color index_number       {{ xterm256.disabled }}  {{ xterm256.base }}
+color index_date         {{ xterm256.muted }} {{ xterm256.base }}
+color index_author       {{ xterm256.orchid }} {{ xterm256.base }}
+color index_flags        {{ xterm256.yellow }} {{ xterm256.base }}
+color index_size         {{ xterm256.rose }} {{ xterm256.base }}
+color index_subject      {{ xterm256.text }} {{ xterm256.base }}
+color index_author  bold {{ xterm256.blue }} {{ xterm256.base }} ~N
+color index_subject bold {{ xterm256.text }} {{ xterm256.base }} ~N
+color index_date         {{ xterm256.rose }} {{ xterm256.base }} ~N
+color index_flags   bold {{ xterm256.yellow }} {{ xterm256.base }} ~F
+color index_subject      {{ xterm256.rose }} {{ xterm256.base }} ~F
+color index              {{ xterm256.orchid }} {{ xterm256.base }} ~T
+color index              {{ xterm256.red }} {{ xterm256.base }} ~D
+color index_tags         {{ xterm256.green }} {{ xterm256.base }}
+color index_tag          {{ xterm256.rose }} {{ xterm256.base }} "attachment"
+color index_tag          {{ xterm256.green }} {{ xterm256.base }} "todo"
+color index_tag          {{ xterm256.blue }} {{ xterm256.base }} "github"
+color index_tag          {{ xterm256.aqua }} {{ xterm256.base }} "calendar"
+color index_tag          {{ xterm256.yellow }} {{ xterm256.base }} "newsletter"
+
+color hdrdefault         {{ xterm256.text }} {{ xterm256.base }}
+color header             {{ xterm256.orchid }} {{ xterm256.base }} "^From: .*"
+color header             {{ xterm256.blue }} {{ xterm256.base }} "^To: .*"
+color header             {{ xterm256.green }} {{ xterm256.base }} "^Cc: .*"
+color header             {{ xterm256.aqua }} {{ xterm256.base }} "^Reply-To: .*"
+color header             {{ xterm256.text }} {{ xterm256.base }} "^Subject: .*"
+color header             {{ xterm256.rose }} {{ xterm256.base }} "^Date: .*"
+color header       bold  {{ xterm256.blue }} {{ xterm256.base }} "^From:"
+color header       bold  {{ xterm256.aqua }} {{ xterm256.base }} "^To:"
+color header       bold  {{ xterm256.green }} {{ xterm256.base }} "^Cc:"
+color header       bold  {{ xterm256.aqua }} {{ xterm256.base }} "^Reply-To:"
+color header       bold  {{ xterm256.rose }} {{ xterm256.base }} "^Subject:"
+color header       bold  {{ xterm256.rose }} {{ xterm256.base }} "^Date:"
+
+color quoted             {{ xterm256.muted }} {{ xterm256.base }}
+color quoted1            {{ xterm256.blue }} {{ xterm256.base }}
+color quoted2            {{ xterm256.aqua }} {{ xterm256.base }}
+color quoted3            {{ xterm256.green }} {{ xterm256.base }}
+color quoted4            {{ xterm256.rose }} {{ xterm256.base }}
+color quoted5            {{ xterm256.yellow }} {{ xterm256.base }}
+color body               {{ xterm256.aqua }} {{ xterm256.base }} "[\\-\\.+_a-zA-Z0-9]+@[\\-\\.a-zA-Z0-9]+"
+color body underline     {{ xterm256.blue }} {{ xterm256.base }} "(https?|ftp)://[\\-\\.,/%~_:?&=\\#a-zA-Z0-9]+"
+color body         bold  {{ xterm256.rose }} {{ xterm256.base }} "(^|[[:space:]])\\*[^[:space:]]+\\*([[:space:]]|$)"
+color body               {{ xterm256.orchid }} {{ xterm256.base }} "(^|[[:space:]])_[^[:space:]]+_([[:space:]]|$)"
+color body               {{ xterm256.orchid }} {{ xterm256.base }} "(^|[[:space:]])/[^[:space:]]+/([[:space:]]|$)"
+
+color attach_headers     {{ xterm256.rose }} {{ xterm256.base }} "^\\[--"
+color attach_headers     {{ xterm256.green }} {{ xterm256.base }} "Type: [A-Za-z0-9.+-]+/[A-Za-z0-9.+-]+"
+color attach_headers     {{ xterm256.rose }} {{ xterm256.base }} "Size: [0-9.]+[KMGT]?"
+color status       bold  {{ xterm256.blue }} {{ xterm256.overlay }} "NeoMutt: ([^ ]+)" 1
+color status             {{ xterm256.green }} {{ xterm256.overlay }} "Msgs:[0-9/]+"
+color status             {{ xterm256.yellow }} {{ xterm256.overlay }} "Flag:[0-9]+"

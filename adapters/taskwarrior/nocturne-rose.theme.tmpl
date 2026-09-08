@@ -1,0 +1,89 @@
+###############################################################################
+# {{ name }} theme for Taskwarrior.
+# Taskwarrior does not support hex colors, so this adapter uses the catalog's
+# deterministic nearest xterm-256 values for reliable rendering under tmux.
+# Include from ~/.config/task/taskrc with:
+#   include ~/.config/task/nocturne-rose.theme
+###############################################################################
+
+# Pick one clear semantic color per row. Merging rules can combine a foreground
+# from one match with the same background from another, producing solid blocks.
+rule.color.merge=no
+rule.precedence.color=deleted,completed,active,overdue,due.today,due,blocked,blocking,recurring,scheduled,keyword.,tag.,project.,tagged,uda.
+
+# General decoration
+color.label={{ xterm256.orchid }}
+color.label.sort={{ xterm256.rose }}
+# No row-alternation — rows render on the terminal's default background so the
+# Ghostty transparency/opacity stays consistent across every row.
+color.alternate=
+color.header={{ xterm256.orchid }}
+color.footnote={{ xterm256.subtext }}
+color.warning={{ xterm256.yellow }}
+color.error={{ xterm256.base }} on {{ xterm256.red }}
+color.debug={{ xterm256.blue }}
+
+# Task state
+color.completed={{ xterm256.muted }}
+color.deleted={{ xterm256.disabled }}
+color.active=bold {{ xterm256.rose }}
+color.recurring={{ xterm256.aqua }}
+color.scheduled={{ xterm256.orchid }}
+color.until={{ xterm256.yellow }}
+color.blocked={{ xterm256.disabled }}
+color.blocking=bold {{ xterm256.yellow }}
+
+# Project
+# Leave project.none unset so tasks without a Linear project aren't muted —
+# let other rules (tag.*, overdue, priority) take over.
+color.project.none=
+
+# Priority (overrides the defaults in taskrc)
+color.uda.priority.H={{ xterm256.red }}
+color.uda.priority.M={{ xterm256.yellow }}
+color.uda.priority.L={{ xterm256.green }}
+
+# Tags
+color.tag.urgent=bold {{ xterm256.red }}
+color.tag.next={{ xterm256.blue }}
+color.tag.waiting={{ xterm256.muted }}
+color.tag.none=
+color.tagged={{ xterm256.orchid }}
+
+# Due
+color.due.today=bold {{ xterm256.yellow }}
+color.due={{ xterm256.yellow }}
+color.overdue=bold {{ xterm256.red }}
+
+# Report: burndown
+color.burndown.done=on {{ xterm256.green }}
+color.burndown.pending=on {{ xterm256.red }}
+color.burndown.started=on {{ xterm256.yellow }}
+
+# Report: history
+color.history.add={{ xterm256.base }} on {{ xterm256.green }}
+color.history.delete={{ xterm256.base }} on {{ xterm256.red }}
+color.history.done={{ xterm256.base }} on {{ xterm256.orchid }}
+
+# Report: summary
+color.summary.background={{ xterm256.text }} on {{ xterm256.surface }}
+color.summary.bar={{ xterm256.base }} on {{ xterm256.green }}
+
+# Command: calendar
+color.calendar.due.today={{ xterm256.base }} on {{ xterm256.yellow }}
+color.calendar.due={{ xterm256.base }} on {{ xterm256.yellow }}
+color.calendar.holiday={{ xterm256.base }} on {{ xterm256.aqua }}
+color.calendar.scheduled=
+color.calendar.overdue={{ xterm256.base }} on {{ xterm256.red }}
+color.calendar.today={{ xterm256.base }} on {{ xterm256.orchid }}
+color.calendar.weekend=on {{ xterm256.mantle }}
+color.calendar.weeknumber={{ xterm256.subtext }}
+
+# Command: sync
+color.sync.added={{ xterm256.green }}
+color.sync.changed={{ xterm256.yellow }}
+color.sync.rejected={{ xterm256.red }}
+
+# Command: undo
+color.undo.after={{ xterm256.green }}
+color.undo.before={{ xterm256.red }}

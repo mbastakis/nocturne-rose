@@ -1,0 +1,59 @@
+# Nocturne Rose native btop theme ({{ slug }}).
+
+# Core surfaces and text
+theme[main_bg]={{ semantic.background | json }}
+theme[main_fg]={{ semantic.foreground | json }}
+theme[title]={{ palette.text | json }}
+theme[hi_fg]={{ palette.rose | json }}
+theme[selected_bg]={{ semantic.selection_background | json }}
+theme[selected_fg]={{ semantic.selection_foreground | json }}
+theme[inactive_fg]={{ palette.muted | json }}
+theme[graph_text]={{ palette.subtext | json }}
+theme[meter_bg]={{ palette.overlay | json }}
+theme[proc_misc]={{ palette.orchid | json }}
+
+# Restrained rose/orchid structure
+theme[cpu_box]={{ palette.rose | json }}
+theme[mem_box]={{ palette.orchid | json }}
+theme[net_box]={{ palette.rose | json }}
+theme[proc_box]={{ palette.orchid | json }}
+theme[div_line]={{ palette.overlay_high | json }}
+
+# Temperature keeps conventional severity colors
+theme[temp_start]={{ palette.green | json }}
+theme[temp_mid]={{ palette.yellow | json }}
+theme[temp_end]={{ palette.red | json }}
+
+# Primary activity gradients
+theme[cpu_start]={{ palette.orchid | json }}
+theme[cpu_mid]={{ palette.rose | json }}
+theme[cpu_end]={{ palette.text | json }}
+
+theme[free_start]={{ palette.orchid | json }}
+theme[free_mid]={{ palette.rose | json }}
+theme[free_end]={{ palette.text | json }}
+
+theme[cached_start]={{ palette.muted | json }}
+theme[cached_mid]={{ palette.orchid | json }}
+theme[cached_end]={{ palette.rose | json }}
+
+theme[available_start]={{ palette.muted | json }}
+theme[available_mid]={{ palette.orchid | json }}
+theme[available_end]={{ palette.text | json }}
+
+theme[used_start]={{ palette.orchid | json }}
+theme[used_mid]={{ palette.rose | json }}
+theme[used_end]={{ palette.red | json }}
+
+# Network direction uses semantic blue for download and green for upload
+theme[download_start]={{ palette.muted | json }}
+theme[download_mid]={{ palette.blue | json }}
+theme[download_end]={{ palette.text | json }}
+
+theme[upload_start]={{ palette.muted | json }}
+theme[upload_mid]={{ palette.green | json }}
+theme[upload_end]={{ palette.text | json }}
+
+theme[process_start]={{ palette.muted | json }}
+theme[process_mid]={{ palette.orchid | json }}
+theme[process_end]={{ palette.rose | json }}

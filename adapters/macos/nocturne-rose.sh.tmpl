@@ -1,0 +1,5 @@
+# shellcheck shell=bash
+# Appearance: align the native accent/highlight with the {{ name }} rose
+# so system menus, buttons, and selections stop speaking Apple-blue.
+defaults write NSGlobalDomain AppleAccentColor -int 6
+defaults write NSGlobalDomain AppleHighlightColor -string "{{ palette.rose | rgb01 }} Pink"

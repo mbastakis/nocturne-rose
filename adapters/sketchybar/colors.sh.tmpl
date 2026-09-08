@@ -1,0 +1,28 @@
+# shellcheck shell=bash disable=SC2034
+# Variables are sourced by SketchyBar and read by its Lua color loader.
+# Nocturne Rose native SketchyBar colors ({{ slug }}).
+# Structure
+BAR_COLOR=0xf0{{ palette.mantle | hex }}
+ITEM_COLOR=0xff{{ palette.surface | hex }}
+BORDER_COLOR=0xff{{ palette.overlay_high | hex }}
+SURFACE_COLOR=0xff{{ palette.overlay | hex }}
+# Text hierarchy mirrors the palette tiers: TEXT (primary) > SUBTEXT
+# (secondary) > MUTED (resting toggles)
+TEXT_COLOR=0xff{{ palette.text | hex }}
+SUBTEXT_COLOR=0xff{{ palette.subtext | hex }}
+MUTED_COLOR=0xff{{ palette.muted | hex }}
+ACTIVE_TEXT_COLOR=0xff{{ palette.black | hex }}
+# Semantic
+ACCENT_COLOR=0xff{{ palette.rose | hex }}
+ACCENT_CHIP=0x2e{{ palette.rose | hex }}
+ACCENT_CHIP_HOVER=0x14{{ palette.rose | hex }}
+ACCENT_CHIP_OFF=0x00{{ palette.rose | hex }}
+SUCCESS_COLOR=0xff{{ palette.green | hex }}
+WARNING_COLOR=0xff{{ palette.amber | hex }}
+ERROR_COLOR=0xff{{ palette.red | hex }}
+INFO_COLOR=0xff{{ palette.blue | hex }}
+# Legacy aliases (kept for compatibility)
+BLUE="$INFO_COLOR"
+MAUVE=0xff{{ palette.orchid | hex }}
+GREEN="$SUCCESS_COLOR"
+PEACH="$WARNING_COLOR"

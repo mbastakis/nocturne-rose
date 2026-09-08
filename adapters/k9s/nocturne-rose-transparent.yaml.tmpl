@@ -1,0 +1,100 @@
+k9s:
+  body:
+    fgColor: {{ palette.text | json }}
+    bgColor: default
+    logoColor: {{ palette.orchid | json }}
+  prompt:
+    fgColor: {{ palette.text | json }}
+    bgColor: default
+    suggestColor: {{ palette.rose | json }}
+  help:
+    fgColor: {{ palette.text | json }}
+    bgColor: default
+    sectionColor: {{ palette.green | json }}
+    keyColor: {{ palette.blue | json }}
+    numKeyColor: {{ palette.red | json }}
+  frame:
+    title:
+      fgColor: {{ palette.aqua | json }}
+      bgColor: default
+      highlightColor: {{ palette.rose | json }}
+      counterColor: {{ palette.yellow | json }}
+      filterColor: {{ palette.green | json }}
+    border:
+      fgColor: {{ palette.orchid | json }}
+      focusColor: {{ palette.rose | json }}
+    menu:
+      fgColor: {{ palette.text | json }}
+      keyColor: {{ palette.blue | json }}
+      numKeyColor: {{ palette.red | json }}
+    crumbs:
+      fgColor: {{ palette.base | json }}
+      bgColor: default
+      activeColor: {{ palette.rose | json }}
+    status:
+      newColor: {{ palette.blue | json }}
+      modifyColor: {{ palette.orchid | json }}
+      addColor: {{ palette.green | json }}
+      pendingColor: {{ palette.yellow | json }}
+      errorColor: {{ palette.red | json }}
+      highlightColor: {{ palette.aqua | json }}
+      killColor: {{ palette.orchid | json }}
+      completedColor: {{ palette.disabled | json }}
+  info:
+    fgColor: {{ palette.yellow | json }}
+    sectionColor: {{ palette.text | json }}
+  views:
+    table:
+      fgColor: {{ palette.text | json }}
+      bgColor: default
+      cursorFgColor: {{ palette.base | json }}
+      cursorBgColor: {{ palette.rose | json }}
+      markColor: {{ palette.subtext | json }}
+      header:
+        fgColor: {{ palette.yellow | json }}
+        bgColor: default
+        sorterColor: {{ palette.aqua | json }}
+    xray:
+      fgColor: {{ palette.text | json }}
+      bgColor: default
+      cursorColor: {{ palette.overlay_high | json }}
+      cursorTextColor: {{ palette.base | json }}
+      graphicColor: {{ palette.rose | json }}
+    charts:
+      bgColor: default
+      chartBgColor: default
+      dialBgColor: default
+      defaultDialColors:
+        - {{ palette.green | json }}
+        - {{ palette.red | json }}
+      defaultChartColors:
+        - {{ palette.green | json }}
+        - {{ palette.red | json }}
+      resourceColors:
+        cpu:
+          - {{ palette.orchid | json }}
+          - {{ palette.blue | json }}
+        mem:
+          - {{ palette.yellow | json }}
+          - {{ palette.yellow | json }}
+    yaml:
+      keyColor: {{ palette.blue | json }}
+      valueColor: {{ palette.text | json }}
+      colonColor: {{ palette.muted | json }}
+    logs:
+      fgColor: {{ palette.text | json }}
+      bgColor: default
+      indicator:
+        fgColor: {{ palette.orchid | json }}
+        bgColor: default
+        toggleOnColor: {{ palette.green | json }}
+        toggleOffColor: {{ palette.muted | json }}
+  dialog:
+    fgColor: {{ palette.yellow | json }}
+    bgColor: default
+    buttonFgColor: {{ palette.base | json }}
+    buttonBgColor: default
+    buttonFocusFgColor: {{ palette.base | json }}
+    buttonFocusBgColor: {{ palette.rose | json }}
+    labelFgColor: {{ palette.subtext | json }}
+    fieldFgColor: {{ palette.text | json }}

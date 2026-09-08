@@ -1,13 +1,14 @@
-import { mkdtemp, readFile, rm, writeFile, mkdir } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
+import { renderTemplate } from "./render-template.mjs";
+import { zipFile } from "./zip.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = join(root, "tokens/nocturne-rose.json");
 const check = process.argv.includes("--check");
-const outputRoot = check ? await mkdtemp(join(tmpdir(), "nocturne-rose-")) : join(root, "dist");
+const outputRoot = join(root, "dist");
 const source = JSON.parse(await readFile(sourcePath, "utf8"));
 
 const HEX = /^#[0-9a-f]{6}$/;
@@ -98,20 +99,6 @@ const sisyphus = {
   statusWarning: source.palette.amber,
   statusDanger: source.palette.red,
 };
-
-function yamlScalar(value) {
-  return JSON.stringify(value);
-}
-
-function yamlObject(object, indent = 0) {
-  const prefix = " ".repeat(indent);
-  return Object.entries(object).flatMap(([key, value]) => {
-    if (value && typeof value === "object" && !Array.isArray(value)) {
-      return [`${prefix}${key}:`, yamlObject(value, indent + 2)];
-    }
-    return [`${prefix}${key}: ${yamlScalar(value)}`];
-  }).join("\n");
-}
 
 const cssVariables = Object.entries(source.palette)
   .map(([key, value]) => `  --nr-${cssName(key)}: ${value};`)
@@ -279,7 +266,6 @@ const generated = new Map([
   ["nocturne-rose.css", `/* Code generated from tokens/nocturne-rose.json. DO NOT EDIT. */\n:root {\n${cssVariables}\n${cssRgbVariables}\n${semanticVariables}\n}\n`],
   ["nocturne-rose.js", `// Code generated from tokens/nocturne-rose.json. DO NOT EDIT.\nexport const nocturneRose = ${JSON.stringify(jsObject, null, 2)};\nexport const { palette, rgb, semantic, terminal, xterm256 } = nocturneRose;\nexport default nocturneRose;\n`],
   ["nocturne-rose.d.ts", `export type HexColor = \`#\${string}\`;\nexport interface NocturneRoseTheme {\n  readonly name: string;\n  readonly slug: string;\n  readonly variant: "dark";\n  readonly palette: Readonly<Record<string, HexColor>>;\n  readonly rgb: Readonly<Record<string, string>>;\n  readonly semantic: Readonly<Record<string, HexColor>>;\n  readonly terminal: Readonly<Record<"normal" | "bright", Readonly<Record<string, HexColor>>>>;\n  readonly xterm256: Readonly<Record<string, string>>;\n}\nexport declare const nocturneRose: NocturneRoseTheme;\nexport declare const palette: NocturneRoseTheme["palette"];\nexport declare const rgb: NocturneRoseTheme["rgb"];\nexport declare const semantic: NocturneRoseTheme["semantic"];\nexport declare const terminal: NocturneRoseTheme["terminal"];\nexport declare const xterm256: NocturneRoseTheme["xterm256"];\nexport default nocturneRose;\n`],
-  ["chezmoi/nocturne-rose.yaml", `# Code generated from nocturne-rose tokens. DO NOT EDIT.\ntheme:\n  active: nocturne-rose\n  catalog:\n    nocturne-rose:\n${yamlObject({ display_name: source.name, variant: source.variant, palette: source.palette, rgb: rgbPalette, semantic, terminal, xterm256: source.xterm256 }, 6)}\n`],
   ["sisyphus/package.json", `${JSON.stringify({
     name: "@nocturne-rose/sisyphus",
     version: "1.0.0",
@@ -325,6 +311,35 @@ const generated = new Map([
   }, null, 3)}\n`],
 ]);
 
+generated.set("vivaldi/nocturne-rose.zip", zipFile("settings.json", generated.get("vivaldi/settings.json")));
+
+// Each adapter is a native application file with palette placeholders. Its
+// relative path is also its output path, so a dist diff identifies affected apps.
+async function addAdapters(directory, prefix = "") {
+  const entries = await readdir(directory, { withFileTypes: true });
+  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, "en"))) {
+    const path = join(directory, entry.name);
+    const output = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      await addAdapters(path, output);
+    } else if (entry.name.endsWith(".tmpl")) {
+      const template = await readFile(path, "utf8");
+      const destination = output.slice(0, -5);
+      if (generated.has(destination)) throw new Error(`Duplicate output: ${destination}`);
+      try {
+        generated.set(destination, renderTemplate(template, resolved));
+      } catch (error) {
+        throw new Error(`${output}: ${error.message}`, { cause: error });
+      }
+    } else {
+      if (generated.has(output)) throw new Error(`Duplicate output: ${output}`);
+      generated.set(output, await readFile(path, "utf8"));
+    }
+  }
+}
+
+await addAdapters(join(root, "adapters"));
+
 async function writeOutputs(base) {
   for (const [path, content] of generated) {
     const destination = join(base, path);
@@ -333,12 +348,18 @@ async function writeOutputs(base) {
   }
 }
 
-await writeOutputs(outputRoot);
-
 if (check) {
   const mismatches = [];
-  for (const [path] of generated) {
-    const expected = await readFile(join(outputRoot, path));
+  async function checkUnexpected(directory, prefix = "") {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) await checkUnexpected(join(directory, entry.name), path);
+      else if (!generated.has(path)) mismatches.push(`${path} has no source; remove the retired output`);
+    }
+  }
+  await checkUnexpected(outputRoot);
+  for (const [path, content] of generated) {
+    const expected = Buffer.from(content);
     let actual;
     try {
       actual = await readFile(join(root, "dist", path));
@@ -348,9 +369,9 @@ if (check) {
     }
     if (!isDeepStrictEqual(actual, expected)) mismatches.push(`${path} is stale`);
   }
-  await rm(outputRoot, { recursive: true, force: true });
   if (mismatches.length) throw new Error(`Generated artifacts are out of date:\n${mismatches.join("\n")}\nRun npm run build.`);
   console.log(`Verified ${generated.size} generated artifacts.`);
 } else {
+  await writeOutputs(outputRoot);
   console.log(`Generated ${generated.size} artifacts in ${relative(process.cwd(), outputRoot) || "dist"}.`);
 }

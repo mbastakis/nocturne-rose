@@ -54,6 +54,7 @@ to keep their existing live file ownership and preserve host/secret templates.
 | `opencode/nocturne-rose.json` | `private_dot_config/opencode/themes/nocturne-rose.json` | Existing OpenCode theme selector loads it; restart OpenCode. |
 | `sketchybar/colors.sh` | `private_dot_config/sketchybar/colors.sh` | Existing shell/Lua color loader; reload SketchyBar. |
 | `taskwarrior/nocturne-rose.theme` | `private_dot_config/task/nocturne-rose.theme` | Taskwarrior's existing native include loads it. |
+| `tuicr/nocturne-rose.toml`, `bat/Nocturne Rose.tmTheme` | `private_dot_config/tuicr/themes/` | Apply both files and config; set `theme = "nocturne-rose"` and `transparent_background = false` in tuicr's config, then restart tuicr. The syntax theme reuses bat's generated TextMate theme. |
 | `vicinae/nocturne-rose.toml` | `private_dot_local/private_share/vicinae/themes/nocturne-rose.toml` | Settings select `nocturne-rose`; reload Vicinae. |
 | `yazi/theme.toml` | `private_dot_config/yazi/theme.toml` | Restart Yazi. |
 | `borders/nocturne-rose.sh` | `theme-fragments/borders/nocturne-rose.sh` | Included within the existing bordersrc options array; apply bordersrc and restart borders. |

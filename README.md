@@ -38,7 +38,7 @@ the application to load.
 - `dist/vivaldi/settings.json` and `nocturne-rose.zip`: Vivaldi settings and ready-to-import theme archive
 
 Workstation outputs cover Ghostty, tmux, Starship, fzf, Neovim, OpenCode,
-LazyGit, gh-dash, delta, bat, Yazi, btop, k9s, Taskwarrior, NeoMutt,
+LazyGit, gh-dash, tuicr, delta, bat, Yazi, btop, k9s, Taskwarrior, NeoMutt,
 SketchyBar, Borders, Vicinae, Obsidian, and macOS appearance settings.
 
 See [CONSUMERS.md](CONSUMERS.md) for the applications, copy destinations, and activation steps. After changing the theme, review the changed `dist/` directories to see which applications need updating. There are no cross-repository sync scripts or checkout-discovery checks.

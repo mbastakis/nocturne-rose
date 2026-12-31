@@ -1,6 +1,6 @@
 # Nocturne Rose
 
-Nocturne Rose is the canonical palette and collection of ready-to-use theme files for Michail Bastakis's workstation, Sisyphus, Homepage, and Authentik.
+Nocturne Rose is the canonical palette and collection of ready-to-use theme files for Michail Bastakis's workstation and Authentik.
 
 ## Source Of Truth
 
@@ -37,7 +37,7 @@ the application to load.
 - `dist/authentik/nocturne-rose.css`: authentik brand CSS (tokens plus the dark-theme PatternFly color mapping)
 - `dist/vivaldi/settings.json` and `nocturne-rose.zip`: Vivaldi settings and ready-to-import theme archive
 
-Workstation outputs cover Ghostty, tmux, Starship, fzf, Neovim, OpenCode,
+Workstation outputs cover Ghostty, Rex, tmux, Starship, fzf, Neovim, OpenCode,
 LazyGit, gh-dash, tuicr, delta, bat, Yazi, btop, k9s, Taskwarrior, NeoMutt,
 SketchyBar, Borders, Vicinae, Obsidian, and macOS appearance settings.
 

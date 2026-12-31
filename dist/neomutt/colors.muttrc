@@ -1,5 +1,5 @@
 # Nocturne Rose palette using catalog-owned xterm-256 indices.
-# Use 256-color values by default so NeoMutt works reliably under `tmux-256color`.
+# Use 256-color values by default for reliable terminal rendering.
 
 set color_directcolor=no
 
